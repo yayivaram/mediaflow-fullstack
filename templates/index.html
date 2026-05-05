@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediaFlow — Transform any media file into clean Markdown instantly." />
+  <title>MediaFlow — Media to Markdown</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<div class="toast-container" id="toast-container" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo-wrap" aria-label="MediaFlow home">
+        <div class="logo-icon" aria-hidden="true">&#9889;</div>
+        <div>
+          <div class="logo-text gradient-text">MediaFlow</div>
+          <div class="logo-tagline">Media to Markdown Pipeline</div>
+        </div>
+      </a>
+      <div class="header-stats" role="status" aria-label="Live statistics">
+        <div class="stat-chip" title="Total conversions completed">
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span>Total</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat-chip" title="Jobs currently processing">
+          <span aria-hidden="true">&#9881;&#65039;</span>
+          <span>Active</span>
+          <span class="stat-value" id="stat-active">0</span>
+        </div>
+        <div class="stat-chip" title="Success rate">
+          <span aria-hidden="true">&#10003;</span>
+          <span>Done</span>
+          <span class="stat-value" id="stat-done">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+
+      <h1 class="hero-title" id="hero-heading">
+        Transform Any Media Into<br>
+        <span class="gradient-text">Markdown</span>
+      </h1>
+      <p class="hero-subtitle">
+        Upload PDFs, audio, video, images, presentations, paste a Google Drive link or any web URL.
+        Get clean, structured Markdown in seconds.
+      </p>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switcher" role="tablist" aria-label="Upload mode">
+        <button
+          class="mode-tab active"
+          id="tab-upload"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-upload"
+          onclick="switchMode('upload')"
+        >
+          &#128193; File Upload
+        </button>
+        <button
+          class="mode-tab"
+          id="tab-drive"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-drive"
+          onclick="switchMode('drive')"
+        >
+          &#128279; Links
+        </button>
+      </div>
+
+      <!-- FILE UPLOAD PANEL -->
+      <div class="upload-panel active" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+        <input
+          type="file"
+          id="file-input"
+          class="sr-only"
+          accept=".pdf,.mp3,.wav,.m4a,.ogg,.mp4,.mov,.avi,.mkv,.png,.jpg,.jpeg,.tiff,.bmp,.ppt,.pptx"
+          aria-label="Choose a file to upload"
+        />
+        <div
+          class="upload-zone"
+          id="upload-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Drop files here or click to browse"
+          onclick="document.getElementById('file-input').click()"
+          onkeydown="if(event.key==='Enter'||event.key===' '){document.getElementById('file-input').click()}"
+        >
+          <div class="upload-icon-wrap" aria-hidden="true">
+            <span id="upload-icon">&#128194;</span>
+          </div>
+          <p class="upload-zone-title" id="upload-zone-title">
+            Drop your file here, or <span class="gradient-text">browse</span>
+          </p>
+          <p class="upload-zone-sub">Drag &amp; drop any supported media file</p>
+          <p class="upload-size-limit">Maximum file size: 500 MB</p>
+          <div class="format-badges" role="list" aria-label="Supported formats">
+            <span class="format-badge badge-pdf"   role="listitem" style="animation-delay:0.05s">&#128196; PDF</span>
+            <span class="format-badge badge-audio" role="listitem" style="animation-delay:0.10s">&#127925; MP3 / WAV / M4A</span>
+            <span class="format-badge badge-video" role="listitem" style="animation-delay:0.15s">&#127916; MP4 / MOV / AVI</span>
+            <span class="format-badge badge-image" role="listitem" style="animation-delay:0.20s">&#128247; PNG / JPG / TIFF</span>
+            <span class="format-badge badge-pptx"  role="listitem" style="animation-delay:0.25s">&#128202; PPT / PPTX</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINKS PANEL (Drive + Web, single input, auto-detect) -->
+      <div class="drive-panel" id="panel-drive" role="tabpanel" aria-labelledby="tab-drive">
+        <div class="glass-card drive-card">
+          <div class="drive-header">
+            <span class="drive-cloud-icon" aria-hidden="true" id="link-panel-icon">&#128279;</span>
+            <div class="drive-header-text">
+              <h3>Import from Link</h3>
+              <p>Paste a Google Drive link or any public web URL</p>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <input
+              type="url"
+              id="drive-url-input"
+              class="input-field"
+              placeholder="https://drive.google.com/... or https://example.com/..."
+              aria-label="Google Drive or Web URL"
+              autocomplete="off"
+              spellcheck="false"
+              oninput="detectUrlType(this.value)"
+            />
+            <button
+              class="btn-paste"
+              id="btn-paste"
+              onclick="pasteFromClipboard()"
+              aria-label="Paste from clipboard"
+              title="Paste from clipboard"
+            >
+              &#128203; <span id="paste-label">Paste</span>
+            </button>
+          </div>
+
+          <!-- Auto-detected type badge -->
+          <div id="url-type-badge" style="margin: 0.5rem 0 0.75rem; min-height: 1.5rem;"></div>
+
+          <p class="drive-hint">
+            Supports: <code>drive.google.com</code> &nbsp;&#183;&nbsp; <code>docs.google.com</code> &nbsp;&#183;&nbsp; any <code>https://</code> URL
+          </p>
+
+          <button
+            class="btn btn-secondary w-full"
+            id="btn-drive-submit"
+            onclick="submitLinkUrl()"
+            aria-label="Start conversion"
+          >
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label" id="submit-btn-label">&#128279; &nbsp;Convert Link</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- JOBS QUEUE -->
+  <section class="jobs-section" aria-labelledby="jobs-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="live-dot" aria-hidden="true"></div>
+        <h2 class="section-title" id="jobs-heading">Live Processing Queue</h2>
+        <span class="jobs-count-badge" id="jobs-count" aria-live="polite" aria-label="Job count">0 jobs</span>
+        <button
+  class="btn btn-ghost"
+  onclick="JobTracker.clearHistory()"
+  title="Clear completed and failed jobs from history"
+  style="margin-left:auto;font-size:0.8rem;padding:4px 12px;opacity:0.7;"
+>
+  🗑️ Clear History
+</button>
+    </div>
+      <div class="glass-card empty-state" id="empty-state" aria-label="No jobs yet">
+        <div class="empty-state-icon" aria-hidden="true">&#128640;</div>
+        <p class="empty-state-title">No conversions yet</p>
+        <p class="empty-state-sub">Upload a file or paste a link to get started</p>
+      </div>
+      <div class="jobs-list" id="jobs-list" role="list" aria-label="Conversion jobs"></div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- SUPPORTED TYPES -->
+  <section class="phases-section" aria-labelledby="phases-heading">
+    <div class="container">
+      <h2 class="phases-title gradient-text" id="phases-heading">Supported Media Types</h2>
+      <div class="phases-grid" role="list" aria-label="Supported media types">
+
+        <div class="glass-card glass-card-lift phase-card phase-pdf" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#128196;</span>
+          <p class="phase-card-name">PDF Documents</p>
+          <div class="phase-exts"><span class="phase-ext-pill">.pdf</span></div>
+        </div>
+
+        <div class="glass-card glass-card-lift phase-card phase-audio" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#127925;</span>
+          <p class="phase-card-name">Audio Files</p>
+          <div class="phase-exts">
+            <span class="phase-ext-pill">.mp3</span>
+            <span class="phase-ext-pill">.wav</span>
+            <span class="phase-ext-pill">.m4a</span>
+            <span class="phase-ext-pill">.ogg</span>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-lift phase-card phase-video" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#127916;</span>
+          <p class="phase-card-name">Video Files</p>
+          <div class="phase-exts">
+            <span class="phase-ext-pill">.mp4</span>
+            <span class="phase-ext-pill">.mov</span>
+            <span class="phase-ext-pill">.avi</span>
+            <span class="phase-ext-pill">.mkv</span>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-lift phase-card phase-image" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#128247;</span>
+          <p class="phase-card-name">Images</p>
+          <div class="phase-exts">
+            <span class="phase-ext-pill">.png</span>
+            <span class="phase-ext-pill">.jpg</span>
+            <span class="phase-ext-pill">.jpeg</span>
+            <span class="phase-ext-pill">.tiff</span>
+            <span class="phase-ext-pill">.bmp</span>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-lift phase-card phase-pptx" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#128202;</span>
+          <p class="phase-card-name">Presentations</p>
+          <div class="phase-exts">
+            <span class="phase-ext-pill">.ppt</span>
+            <span class="phase-ext-pill">.pptx</span>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-lift phase-card phase-web" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#127760;</span>
+          <p class="phase-card-name">Web Pages</p>
+          <div class="phase-exts">
+            <span class="phase-ext-pill">http://</span>
+            <span class="phase-ext-pill">https://</span>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-lift phase-card phase-drive" role="listitem">
+          <span class="phase-card-icon" aria-hidden="true">&#9729;&#65039;</span>
+          <p class="phase-card-name">Google Drive</p>
+          <div class="phase-exts">
+            <span class="phase-ext-pill">drive.google.com</span>
+            <span class="phase-ext-pill">docs.google.com</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-gradient-line" aria-hidden="true"></div>
+    <p class="footer-logo gradient-text">&#9889; MediaFlow</p>
+    <p class="footer-version">v2.0.0 &nbsp;&#183;&nbsp; Media to Markdown Pipeline &nbsp;&#183;&nbsp; FastAPI Backend</p>
+  </div>
+</footer>
+
+<!-- PREVIEW MODAL -->
+<div
+  class="modal-overlay"
+  id="preview-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+  aria-hidden="true"
+  onclick="handleModalOverlayClick(event)"
+>
+  <div class="modal-card" role="document">
+    <div class="modal-header">
+      <span aria-hidden="true">&#128221;</span>
+      <h2 class="modal-title" id="modal-title">Markdown Preview</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close preview" title="Close (Esc)">&#10005;</button>
+    </div>
+    <div class="modal-toolbar">
+      <button class="btn btn-ghost btn-icon" id="btn-copy-modal" onclick="copyModalContent()" title="Copy to clipboard" aria-label="Copy markdown to clipboard">
+        <span id="copy-icon">&#128203;</span>
+      </button>
+      <button class="btn btn-success" id="btn-download-modal" onclick="downloadFromModal()" aria-label="Download markdown file">
+        &#11015;&#65039; &nbsp;Download
+      </button>
+    </div>
+    <div class="modal-body">
+      <pre class="markdown-content" id="modal-content" tabindex="0" aria-label="Markdown content"></pre>
+    </div>
+    <div class="modal-footer" aria-label="Document statistics">
+      <span id="modal-words">&#128221; 0 words</span>
+      <span id="modal-chars">&#128288; 0 characters</span>
+      <span id="modal-lines">&#128207; 0 lines</span>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="/static/js/main.js"></script>
+<script>
+  // Auto-detect URL type as user types and update UI
+  function detectUrlType(val) {
+    const badge = document.getElementById('url-type-badge');
+    const btn   = document.getElementById('submit-btn-label');
+    const icon  = document.getElementById('link-panel-icon');
+
+    const isDrive = val.includes('drive.google.com') || val.includes('docs.google.com');
+    const isWeb   = !isDrive && (val.startsWith('http://') || val.startsWith('https://'));
+
+    if (isDrive) {
+      badge.innerHTML = '<span style="font-size:0.8rem;padding:2px 10px;border-radius:999px;background:rgba(66,133,244,0.15);color:#4285f4;">&#9729;&#65039; Google Drive detected</span>';
+      btn.innerHTML   = '&#9729;&#65039; &nbsp;Convert from Drive';
+      icon.innerHTML  = '&#9729;&#65039;';
+    } else if (isWeb) {
+      badge.innerHTML = '<span style="font-size:0.8rem;padding:2px 10px;border-radius:999px;background:rgba(52,168,83,0.15);color:#34a853;">&#127760; Web URL detected</span>';
+      btn.innerHTML   = '&#127760; &nbsp;Convert Web Page';
+      icon.innerHTML  = '&#127760;';
+    } else {
+      badge.innerHTML = '';
+      btn.innerHTML   = '&#128279; &nbsp;Convert Link';
+      icon.innerHTML  = '&#128279;';
+    }
+  }
+
+  // Paste from clipboard into the input
+  async function pasteFromClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      const input = document.getElementById('drive-url-input');
+      input.value = text;
+      detectUrlType(text);
+    } catch {
+      alert('Could not read clipboard. Please paste manually (Ctrl+V).');
+    }
+  }
+</script>
+
+</body>
+</html>

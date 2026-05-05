@@ -1,0 +1,333 @@
+[2026-04-23 15:11:27] INFO - logger info test
+[2026-04-23 15:11:27] WARNING - logger warning test
+[2026-04-23 15:11:27] ERROR - logger error test
+[2026-04-23 15:34:40] ERROR - Extraction failed: ❌ Transcription of extracted audio failed.
+   Details: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\audio_extractor.py", line 95, in extract
+    result = model.transcribe(input_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\transcribe.py", line 139, in transcribe
+    mel = log_mel_spectrogram(audio, model.dims.n_mels, padding=N_SAMPLES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 140, in log_mel_spectrogram
+    audio = load_audio(audio)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 58, in load_audio
+    out = run(cmd, capture_output=True, check=True).stdout
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 128, in extract
+    transcribed_text = audio_extractor.extract(temp_audio_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\audio_extractor.py", line 97, in extract
+    raise RuntimeError(
+RuntimeError: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 130, in extract
+    raise RuntimeError(
+RuntimeError: ❌ Transcription of extracted audio failed.
+   Details: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+[2026-04-23 15:40:58] ERROR - Extraction failed: ❌ Transcription of extracted audio failed.
+   Details: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\audio_extractor.py", line 95, in extract
+    result = model.transcribe(input_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\transcribe.py", line 139, in transcribe
+    mel = log_mel_spectrogram(audio, model.dims.n_mels, padding=N_SAMPLES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 140, in log_mel_spectrogram
+    audio = load_audio(audio)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 58, in load_audio
+    out = run(cmd, capture_output=True, check=True).stdout
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 128, in extract
+    transcribed_text = audio_extractor.extract(temp_audio_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\audio_extractor.py", line 97, in extract
+    raise RuntimeError(
+RuntimeError: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 130, in extract
+    raise RuntimeError(
+RuntimeError: ❌ Transcription of extracted audio failed.
+   Details: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+[2026-04-23 15:48:49] ERROR - Extraction failed: ❌ Transcription of extracted audio failed.
+   Details: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\audio_extractor.py", line 95, in extract
+    result = model.transcribe(input_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\transcribe.py", line 139, in transcribe
+    mel = log_mel_spectrogram(audio, model.dims.n_mels, padding=N_SAMPLES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 140, in log_mel_spectrogram
+    audio = load_audio(audio)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 58, in load_audio
+    out = run(cmd, capture_output=True, check=True).stdout
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 128, in extract
+    transcribed_text = audio_extractor.extract(temp_audio_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\audio_extractor.py", line 97, in extract
+    raise RuntimeError(
+RuntimeError: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 130, in extract
+    raise RuntimeError(
+RuntimeError: ❌ Transcription of extracted audio failed.
+   Details: ❌ Whisper could not transcribe 'C:\Users\siddh\Downloads\zoo\project\data\temp_audio.wav'.
+   The file may be corrupted or in an unsupported codec.
+   Details: [WinError 2] The system cannot find the file specified
+[2026-04-23 15:52:27] ERROR - Extraction failed: Video extraction failed: got an unexpected keyword argument 'verbose'
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 36, in extract
+    video.audio.write_audiofile(
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\decorator.py", line 231, in fun
+    args, kw = fix(args, kw, sig)
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\decorator.py", line 203, in fix
+    ba = sig.bind(*args, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\inspect.py", line 3195, in bind
+    return self._bind(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\inspect.py", line 3184, in _bind
+    raise TypeError(
+TypeError: got an unexpected keyword argument 'verbose'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 71, in extract
+    raise Exception(f"Video extraction failed: {str(e)}")
+Exception: Video extraction failed: got an unexpected keyword argument 'verbose'
+[2026-04-23 15:52:57] ERROR - Extraction failed: Video extraction failed: got an unexpected keyword argument 'verbose'
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 36, in extract
+    video.audio.write_audiofile(
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\decorator.py", line 231, in fun
+    args, kw = fix(args, kw, sig)
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\decorator.py", line 203, in fix
+    ba = sig.bind(*args, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\inspect.py", line 3195, in bind
+    return self._bind(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\inspect.py", line 3184, in _bind
+    raise TypeError(
+TypeError: got an unexpected keyword argument 'verbose'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 71, in extract
+    raise Exception(f"Video extraction failed: {str(e)}")
+Exception: Video extraction failed: got an unexpected keyword argument 'verbose'
+[2026-04-23 15:54:09] ERROR - Extraction failed: Video extraction failed: [WinError 2] The system cannot find the file specified
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 54, in extract
+    result = model.transcribe(temp_audio_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\transcribe.py", line 139, in transcribe
+    mel = log_mel_spectrogram(audio, model.dims.n_mels, padding=N_SAMPLES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 140, in log_mel_spectrogram
+    audio = load_audio(audio)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 58, in load_audio
+    out = run(cmd, capture_output=True, check=True).stdout
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 70, in extract
+    raise Exception(f"Video extraction failed: {str(e)}")
+Exception: Video extraction failed: [WinError 2] The system cannot find the file specified
+[2026-04-23 16:02:03] ERROR - Extraction failed: Video extraction failed: ffmpeg not found. Please ensure ffmpeg is installed and in PATH.
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 55, in extract
+    raise Exception(
+Exception: ffmpeg not found. Please ensure ffmpeg is installed and in PATH.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 84, in extract
+    raise Exception(f"Video extraction failed: {str(e)}")
+Exception: Video extraction failed: ffmpeg not found. Please ensure ffmpeg is installed and in PATH.
+[2026-04-23 16:02:23] ERROR - Extraction failed: Video extraction failed: ffmpeg not found. Please ensure ffmpeg is installed and in PATH.
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 55, in extract
+    raise Exception(
+Exception: ffmpeg not found. Please ensure ffmpeg is installed and in PATH.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 84, in extract
+    raise Exception(f"Video extraction failed: {str(e)}")
+Exception: Video extraction failed: ffmpeg not found. Please ensure ffmpeg is installed and in PATH.
+[2026-04-23 16:05:41] ERROR - Extraction failed: Video extraction failed: [WinError 2] The system cannot find the file specified
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 76, in extract
+    result = model.transcribe(converted_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\transcribe.py", line 139, in transcribe
+    mel = log_mel_spectrogram(audio, model.dims.n_mels, padding=N_SAMPLES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 140, in log_mel_spectrogram
+    audio = load_audio(audio)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\whisper\audio.py", line 58, in load_audio
+    out = run(cmd, capture_output=True, check=True).stdout
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\video_extractor.py", line 84, in extract
+    raise Exception(f"Video extraction failed: {str(e)}")
+Exception: Video extraction failed: [WinError 2] The system cannot find the file specified
+[2026-04-23 16:28:11] ERROR - Extraction failed: ❌ HTTP error while fetching 'https://en.wikipedia.org/wiki/MS_Dhoni': 403 Client Error: Forbidden for url: https://en.wikipedia.org/wiki/MS_Dhoni
+   The page may not exist (404) or access may be denied (403).
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\extract\web_extractor.py", line 81, in extract
+    response.raise_for_status()
+  File "C:\Users\siddh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\requests\models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://en.wikipedia.org/wiki/MS_Dhoni
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\siddh\Downloads\zoo\project\main.py", line 243, in main
+    extraction_result = extractor.extract(input_filepath)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\siddh\Downloads\zoo\project\extract\web_extractor.py", line 93, in extract
+    raise RuntimeError(
+RuntimeError: ❌ HTTP error while fetching 'https://en.wikipedia.org/wiki/MS_Dhoni': 403 Client Error: Forbidden for url: https://en.wikipedia.org/wiki/MS_Dhoni
+   The page may not exist (404) or access may be denied (403).

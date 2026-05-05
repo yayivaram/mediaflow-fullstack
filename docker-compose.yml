@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  # ── Backend (FastAPI) ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: mediaflow-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+      - ./backend/data/uploads:/app/backend/data/uploads
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - RELOAD=false
+      - CORS_ORIGINS=http://localhost:3000
+      - UPLOAD_DIR=backend/data/uploads
+      - OUTPUT_DIR=output
+    restart: unless-stopped
+
+  # ── Frontend (Next.js) ────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mediaflow-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  output:
