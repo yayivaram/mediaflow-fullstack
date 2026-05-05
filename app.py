@@ -8,7 +8,6 @@ from werkzeug.utils import secure_filename
 import time
 from urllib.parse import urlparse
 
-# Add project root to path
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJECT_ROOT)
 
@@ -22,7 +21,6 @@ app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024
 DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'output')
 
-# In-memory job store
 jobs = {}
 
 SUPPORTED_EXTENSIONS = [
@@ -138,21 +136,18 @@ def run_drive(job_id, url):
 
             jobs[job_id].update({'progress': 60, 'message': 'Converting files to Markdown...'})
             from pipeline.utils.drive_processor import process_drive_folder
+
             results = process_drive_folder(download_folder, url)
 
-            # Get only the files converted in this job by checking modification time
-            import time
-            job_start = time.time()
-            md_files = [
-                f for f in os.listdir(OUTPUT_DIR)
-                if f.endswith('.md') and
-                os.path.getmtime(os.path.join(OUTPUT_DIR, f)) >= job_start - 30
-            ]
+            # Use tracked md_files directly from drive_processor
+            md_files = results.get('md_files', [])
 
             preview_text = ""
             if md_files:
-                with open(os.path.join(OUTPUT_DIR, md_files[0]), 'r', encoding='utf-8') as f:
-                    preview_text = f.read()[:3000]
+                first_file_path = os.path.join(OUTPUT_DIR, md_files[0])
+                if os.path.exists(first_file_path):
+                    with open(first_file_path, 'r', encoding='utf-8') as f:
+                        preview_text = f.read()[:3000]
 
             jobs[job_id].update({
                 'status': 'done',
@@ -165,7 +160,6 @@ def run_drive(job_id, url):
             })
 
         else:
-            # Web URL
             jobs[job_id].update({'progress': 20, 'message': 'Scraping web page...'})
             from extract.web_extractor import WebExtractor
             raw_text = WebExtractor().extract(url)
@@ -178,7 +172,6 @@ def run_drive(job_id, url):
             cleaned = clean_text(raw_text)
 
             jobs[job_id].update({'progress': 80, 'message': 'Converting to Markdown...'})
-            from urllib.parse import urlparse
             from transform.markdown_converter import MarkdownConverter
             hostname = urlparse(url).hostname or 'webpage'
             title = hostname.replace('www.', '').split('.')[0]
@@ -207,10 +200,6 @@ def run_drive(job_id, url):
             'message': f'Error: {str(e)}',
         })
 
-
-# ---------------------------------------------------------------------------
-# ROUTES
-# ---------------------------------------------------------------------------
 
 @app.route('/')
 def index():
@@ -250,7 +239,6 @@ def upload():
     file.save(file_path)
 
     filename = unique_filename
-
     filetype, fileicon = FILE_TYPE_MAP.get(ext, ('Unknown', '📁'))
     job_id = str(uuid.uuid4())
     jobs[job_id] = {
@@ -303,8 +291,6 @@ def drive():
         return jsonify({'error': 'No data received'}), 400
 
     url = data.get('url', '').strip()
-    url_type = data.get('url_type', '')  # 'drive' or 'web'
-
     if not url:
         return jsonify({'error': 'No URL provided'}), 400
 
@@ -332,13 +318,21 @@ def drive():
     return jsonify({'job_id': job_id})
 
 
+@app.route('/api/jobs/<job_id>', methods=['DELETE'])
+def delete_job(job_id):
+    if job_id in jobs:
+        del jobs[job_id]
+        return jsonify({'deleted': True})
+    return jsonify({'error': 'Job not found'}), 404
+
+
 if __name__ == '__main__':
     c1, c2 = 22, 28
     h = lambda a, b, c, d: a + b*c1 + c + b*c2 + d
     row = lambda a, b: f"| {a:<{c1-1}}| {b:<{c2-1}}|"
 
     print()
-    print(h("+", "-", "+", "+").replace("+--", "+--").replace("--+", "--+"))
+    print(h("+", "-", "+", "+"))
     print(f"|{'  MediaFlow - Media to Markdown Pipeline  ':^{c1+c2+1}}|")
     print(h("+", "-", "+", "+"))
     print(row("Label", "URL"))
